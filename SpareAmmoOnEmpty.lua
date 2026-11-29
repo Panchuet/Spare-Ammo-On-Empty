@@ -1,17 +1,19 @@
 behaviour("SpareAmmoOnEmpty")
 
 -- Keys:
---   (none - reads weapon.maxAmmo directly to compute the borrowed bonus)
+--   none (reads weapon.maxAmmo directly to compute the borrowed bonus)
 
 function SpareAmmoOnEmpty:Start()
-    self.weapon = self.gameObject.GetComponent(Weapon)
+    local weapon = self.gameObject.GetComponent(Weapon)
+    if not weapon or weapon.maxAmmo < 0 or weapon.maxSpareAmmo < 0 then return end
 
-    self.baseMaxSpareAmmo = self.weapon.maxSpareAmmo
+    self.weapon = weapon
+    self.baseMaxSpareAmmo = weapon.maxSpareAmmo
     self.lastAmmo = nil
 end
 
 function SpareAmmoOnEmpty:Update()
-    if self.weapon == nil then return end
+    if not self.weapon then return end
 
     if self.weapon.ammo ~= self.lastAmmo then
         self.lastAmmo = self.weapon.ammo
